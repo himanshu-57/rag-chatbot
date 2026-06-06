@@ -2,7 +2,7 @@
 
 Document-aware chatbot built with LangChain and OpenAI. Upload PDFs and ask questions 
 
-[![Streamlit App](https://your-app-url.streamlit.app)
+[![Streamlit App](https://rag-chatbot-zbkjvaggqpwtodtyeeozkx.streamlit.app/)
 
 ---
 
