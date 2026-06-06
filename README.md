@@ -45,10 +45,10 @@ chunk_size=1000 with overlap=200. Tested chunk sizes from 500 to 2000 — 1000 g
 
 ```
 rag-chatbot/
-├── app.py                  # Streamlit demo
+├── app.py             
 ├── requirements.txt
 ├── notebooks/
-│   └── rag_pipeline.ipynb  # Full LangChain RAG implementation
+│   └── rag_pipeline.ipynb  
 ├── .streamlit/
 │   └── config.toml
 └── README.md
