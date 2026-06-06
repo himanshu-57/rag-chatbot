@@ -6,9 +6,9 @@ Document-aware chatbot built with LangChain and OpenAI. Upload PDFs and ask ques
 
 ---
 
-## What it does
+## Objective
 
-Most chatbot demos just prompt an LLM and hope for the best. This one retrieves the actual relevant paragraphs from your documents first, then asks the LLM to answer using only that context. The result is that every answer comes with a source citation — you can verify it yourself.
+ This Chatbot retrieves the actual relevant paragraphs from your documents first, then asks the LLM to answer using only that context. The result is that every answer comes with a source citation .
 
 **Pipeline:**
 ```
