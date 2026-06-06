@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+chroma_db/
+.env
+*.json
+kaggle.json
+.ipynb_checkpoints/
+docs/
