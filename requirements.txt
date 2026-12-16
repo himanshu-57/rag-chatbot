@@ -1,2 +1,6 @@
 streamlit
-numpy
+pypdf
+chromadb
+transformers
+accelerate
+torch
