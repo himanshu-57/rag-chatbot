@@ -1,60 +1,35 @@
-# 🤖 RAG Chatbot
+# PDF Chatbot (RAG)
 
-Document-aware chatbot built with LangChain and OpenAI. Upload PDFs and ask questions 
+Upload a PDF and ask questions about it. The app retrieves the most relevant passages and asks a small language model to answer from them.
 
-[![Streamlit App](https://rag-chatbot-zbkjvaggqpwtodtyeeozkx.streamlit.app/)
+**Live demo:** https://rag-chatbot-zbkjvaggqpwtodtyeeozkx.streamlit.app/
 
----
+## How it works
 
-## Objective
+PDF → text → chunks → embeddings → ChromaDB → top 3 chunks → LLM → answer
 
- This Chatbot retrieves the actual relevant paragraphs from your documents first, then asks the LLM to answer using only that context. The result is that every answer comes with a source citation .
+1. `pypdf` extracts the text.
+2. The text is split into 800-character chunks with 150 characters of overlap.
+3. ChromaDB embeds each chunk with its default model (all-MiniLM-L6-v2) and stores it in memory.
+4. The question is embedded and the 3 closest chunks are retrieved by cosine distance.
+5. Qwen2.5-0.5B-Instruct answers using those chunks as context.
 
-**Pipeline:**
-```
-PDF → chunks → embeddings → ChromaDB → query → top-3 chunks → GPT-3.5 → answer + citations
-```
+The retrieved passages are shown in the app so answers can be checked.
 
-**Evaluation on 50-document corpus, 20 test questions:**
-- Answer relevance: ~91%
-- Faithfulness to source: ~94%
+## Tech stack
 
----
+Python, Streamlit, ChromaDB, Hugging Face Transformers, PyTorch, pypdf
 
-## Tech Stack
+## Run locally
 
-| Component | Technology |
-|-----------|-----------|
-| Document loading | LangChain PyPDFLoader |
-| Text splitting | RecursiveCharacterTextSplitter |
-| Embeddings | OpenAI text-embedding-3-small |
-| Vector store | ChromaDB |
-| LLM | gpt-3.5-turbo |
-| Memory | ConversationBufferMemory |
-| Frontend | Streamlit |
-
----
-
-## Chunking Strategy
-
-chunk_size=1000 with overlap=200. Tested chunk sizes from 500 to 2000 — 1000 gave the best balance between retrieval precision and answer completeness. Smaller chunks caused answers to be cut off mid-explanation; larger chunks retrieved too much irrelevant context.
-
----
-
-## Project Structure
-
-```
-rag-chatbot/
-├── app.py             
-├── requirements.txt
-├── notebooks/
-│   └── rag_pipeline.ipynb  
-├── .streamlit/
-│   └── config.toml
-└── README.md
+```bash
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## Author
+## Limitations
 
-**Himanshu** — B.Tech CSE, MD University
-[LinkedIn](https://www.linkedin.com/in/himanshu-906193348/) · [GitHub](https://github.com/himanshu-57)
+- Scanned PDFs are not supported (no OCR).
+- The small model can give weak or incorrect answers, even with the right passages.
+- Each question is answered independently, with no chat history.
+- The index is held in memory and is lost when the app restarts.
